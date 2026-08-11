@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💻 Cyber Tech Mockup</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BODY ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0A0E1A;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Share Tech Mono', monospace;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Background gradient animasi */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, #00BCD4 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, #00838F 0%, transparent 50%),
+                #0A0E1A;
+            animation: bgMove 20s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes bgMove {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(2%, -2%) scale(1.05);
+            }
+        }
+
+        /* ===== CONTAINER ===== */
+        .mockup-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ===== TITLE ===== */
+        .main-title {
+            font-family: 'Orbitron', monospace;
+            font-weight: 900;
+            font-size: clamp(24px, 5vw, 48px);
+            color: #00BCD4;
+            text-align: center;
+            text-shadow: 0 0 30px rgba(0, 188, 212, 0.3), 0 0 60px rgba(0, 188, 212, 0.1);
+            letter-spacing: 4px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        .main-title span {
+            color: #FFFFFF;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 0 0 30px rgba(0, 188, 212, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 60px rgba(0, 188, 212, 0.6), 0 0 120px rgba(0, 188, 212, 0.2);
+            }
+        }
+
+        /* ===== ROW DEVICES ===== */
+        .devices-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* ===== CARD ===== */
+        .device-card {
+            background: rgba(18, 24, 40, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 28px;
+            padding: 24px 24px 30px;
+            border: 1px solid rgba(0, 188, 212, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 188, 212, 0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            width: 100%;
+            max-width: 520px;
+            flex: 1 1 400px;
+        }
+
+        .device-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 188, 212, 0.1);
+        }
+
+        /* ===== DEVICE SCREEN ===== */
+        .screen-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0D0D0D;
+            border: 2px solid rgba(0, 188, 212, 0.1);
+        }
+
+        .screen-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.6s ease;
+        }
